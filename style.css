@@ -1,0 +1,197 @@
+/* ============ GENERAL ============ */
+body {
+    background-color: #f0f2f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h1 {
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+/* ============ STATS CARDS ============ */
+.stats-card {
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ============ SEARCH & CONTROLS ============ */
+#searchInput:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* ============ TABLE ============ */
+.table thead th {
+    border-bottom: none;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.table tbody td {
+    vertical-align: middle;
+}
+
+.product-img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border: 2px solid #e9ecef;
+    transition: transform 0.2s ease;
+}
+
+.product-img:hover {
+    transform: scale(1.5);
+    z-index: 10;
+    position: relative;
+    border-color: #0d6efd;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ============ SORTABLE COLUMNS ============ */
+.sortable {
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease;
+}
+
+.sortable:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.sort-icon {
+    opacity: 0.4;
+    font-size: 0.8rem;
+    transition: opacity 0.2s ease;
+}
+
+.sortable:hover .sort-icon {
+    opacity: 0.8;
+}
+
+.active-sort {
+    opacity: 1 !important;
+    color: #ffc107;
+}
+
+/* ============ ROW HOVER (DESCRIPTION) ============ */
+.product-row {
+    cursor: default;
+    transition: background-color 0.15s ease;
+}
+
+.product-row:hover {
+    background-color: #e8f4fd !important;
+}
+
+/* ============ DESCRIPTION TOOLTIP ============ */
+.desc-tooltip {
+    display: none;
+    position: absolute;
+    z-index: 9999;
+    max-width: 380px;
+    padding: 12px 16px;
+    background-color: #2c3e50;
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+    word-wrap: break-word;
+    animation: tooltipFadeIn 0.15s ease;
+}
+
+.desc-tooltip::before {
+    content: "\f449";
+    font-family: "bootstrap-icons";
+    margin-right: 6px;
+    color: #ffc107;
+}
+
+@keyframes tooltipFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============ PAGINATION ============ */
+.pagination .page-link {
+    border-radius: 6px;
+    margin: 0 2px;
+    color: #2c3e50;
+    border: 1px solid #dee2e6;
+    transition: all 0.2s ease;
+}
+
+.pagination .page-link:hover {
+    background-color: #0d6efd;
+    color: #fff;
+    border-color: #0d6efd;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+/* ============ BADGES ============ */
+.badge {
+    font-weight: 500;
+    font-size: 0.78rem;
+    padding: 5px 10px;
+}
+
+/* ============ CARD ============ */
+.card {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* ============ LOADING ============ */
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+    .desc-tooltip {
+        max-width: 260px;
+        font-size: 0.78rem;
+    }
+
+    .product-img {
+        width: 40px;
+        height: 40px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .table thead th {
+        font-size: 0.75rem;
+        padding: 8px 4px;
+    }
+
+    .table tbody td {
+        font-size: 0.85rem;
+        padding: 8px 4px;
+    }
+}
